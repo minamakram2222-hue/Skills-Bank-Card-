@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future of Learning Summit 2026 — Frame Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      rgba(1, 0, 16, 1);
+    --navy-mid:  rgba(9, 20, 50, 1);
+    --navy-2:    rgba(0, 8, 41, 1);
+    --navy-3:    rgba(30, 52, 75, 1);
+    --navy-4:    rgba(33, 61, 83, 1);
+    --teal-bg:   rgba(65, 117, 131, 1);
+    --teal:      #00c9b1;
+    --teal-mid:  #00a896;
+    --teal-deep: #007f72;
+    --white:     #ffffff;
+    --grey:      #8fa8b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    font-family: 'Barlow', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 0% 100%, rgba(65,117,131,.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 100% 0%, rgba(9,20,50,.5) 0%, transparent 60%);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 44px;
+    animation: fadeDown .55s ease both;
+  }
+
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+  }
+  .logo-mark {
+    position: relative;
+    width: 42px;
+    height: 42px;
+  }
+  .logo-mark .sq-back {
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 26px; height: 26px;
+    background: var(--teal);
+  }
+  .logo-mark .sq-front {
+    position: absolute;
+    left: 0; top: 0;
+    width: 26px; height: 26px;
+    background: var(--white);
+  }
+  .logo-text {
+    text-align: left;
+    line-height: 1.15;
+  }
+  .logo-text .top {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .1em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .logo-text .year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: .8rem;
+    letter-spacing: .08em;
+    color: var(--teal);
+  }
+
+  .header h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    letter-spacing: .02em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .header h1 span { color: var(--teal); }
+  .header p {
+    margin-top: 10px;
+    color: var(--grey);
+    font-size: .92rem;
+    font-weight: 400;
+  }
+
+  .layout {
+    display: flex;
+    gap: 40px;
+    width: 100%;
+    max-width: 980px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .form-panel {
+    flex: 1 1 300px;
+    max-width: 340px;
+    animation: fadeUp .55s .1s ease both;
+  }
+  .form-panel h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 22px;
+  }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: .73rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 7px;
+  }
+  .field input {
+    width: 100%;
+    background: rgba(255,255,255,.05);
+    border: 1.5px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s, background .2s;
+  }
+  .field input:focus {
+    border-color: var(--teal);
+    background: rgba(65,117,131,.08);
+  }
+  .field input::placeholder { color: rgba(255,255,255,.22); }
+
+  .photo-upload {
+    width: 100%;
+    background: rgba(255,255,255,.04);
+    border: 2px dashed rgba(65,117,131,.4);
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-upload:hover {
+    border-color: var(--teal);
+    background: rgba(65,117,131,.08);
+  }
+  .photo-upload input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  }
+  .photo-upload .icon { font-size: 1.9rem; margin-bottom: 7px; }
+  .photo-upload p { font-size: .82rem; color: var(--grey); }
+  .photo-upload p strong { color: var(--teal); }
+
+  .btn-generate {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--teal);
+    color: rgba(1, 0, 16, 1);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform .15s, background .2s;
+  }
+  .btn-generate:hover { background: #2fd9c2; transform: translateY(-1px); }
+  .btn-generate:active { transform: translateY(0); }
+
+  .preview-panel {
+    flex: 1 1 420px;
+    max-width: 470px;
+    animation: fadeUp .55s .2s ease both;
+  }
+  .preview-panel h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+  }
+  .canvas-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 28px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(65,117,131,.2);
+    background: rgba(9, 20, 50, 1);
+  }
+  canvas { display: block; width: 100%; height: auto; }
+
+  .btn-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 14px;
+    background: transparent;
+    color: var(--teal);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: 2px solid var(--teal);
+    border-radius: 8px;
+    padding: 14px;
+    cursor: pointer;
+    transition: background .2s, color .2s, transform .15s;
+  }
+  .btn-download:hover { background: var(--teal); color: rgba(1, 0, 16, 1); transform: translateY(-1px); }
+  .btn-download:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+
+  .hint {
+    margin-top: 10px;
+    text-align: center;
+    font-size: .77rem;
+    color: var(--grey);
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 24px 14px 40px; }
+    .layout { flex-direction: column; }
+    .form-panel, .preview-panel { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="site-logo">
+    <div class="logo-mark">
+      <div class="sq-back"></div>
+      <div class="sq-front"></div>
+    </div>
+    <div class="logo-text">
+      <div class="top">Future of Learning<br>Summit 2026</div>
+      <div class="year">2026</div>
+    </div>
+  </div>
+  <h1>LinkedIn <span>Frame Generator</span></h1>
+  <p>Fill in your details → Generate your personalised card → Share on LinkedIn</p>
+</div>
+
+<div class="layout">
+
+  <div class="form-panel">
+    <h2>Your Details</h2>
+
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="inp-name" placeholder="e.g. Mina Makram" oninput="liveRender()">
+    </div>
+    <div class="field">
+      <label>Company / Organisation</label>
+      <input type="text" id="inp-company" placeholder="e.g. Skills Bank" oninput="liveRender()">
+    </div>
+    <div class="field">
+      <label>Job Title</label>
+      <input type="text" id="inp-title" placeholder="e.g. Senior Learning Experience Design" oninput="liveRender()">
+    </div>
+    <div class="field">
+      <label>Your Photo</label>
+      <div class="photo-upload">
+        <div class="icon">📷</div>
+        <p><strong>Click to upload</strong> or drag &amp; drop</p>
+        <p>JPG, PNG — square photo recommended</p>
+        <input type="file" id="inp-photo" accept="image/*" onchange="handlePhoto(event)">
+      </div>
+    </div>
+
+    <button class="btn-generate" onclick="renderFrame()">▶ Generate My Card</button>
+  </div>
+
+  <div class="preview-panel">
+    <h2>Preview</h2>
+    <div class="canvas-wrapper">
+      <canvas id="frame-canvas" width="1080" height="1080"></canvas>
+    </div>
+    <button class="btn-download" id="btn-dl" onclick="downloadFrame()" disabled>
+      ⬇ Download Image (1080 × 1080)
+    </button>
+    <p class="hint">Post on LinkedIn and tag <strong>#FutureOfLearningSummit2026</strong> 🎓</p>
+  </div>
+
+</div>
+
+<script>
+let userPhoto = null;
+let frameReady = false;
+
+const C = {
+  darkest:  'rgba(1, 0, 16, 1)',
+  dark2:    'rgba(0, 8, 41, 1)',
+  dark3:    'rgba(9, 20, 50, 1)',
+  mid1:     'rgba(30, 52, 75, 1)',
+  mid2:     'rgba(33, 61, 83, 1)',
+  tealBg:   'rgba(65, 117, 131, 1)',
+  teal:     '#00c9b1',
+  white:    '#ffffff',
+};
+
+function liveRender() {
+  if (frameReady) renderFrame();
+  else drawPlaceholder();
+}
+
+function handlePhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => { userPhoto = img; renderFrame(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderFrame() {
+  const name    = document.getElementById('inp-name').value.trim()    || 'Your Name';
+  const company = document.getElementById('inp-company').value.trim() || 'Company';
+  const title   = document.getElementById('inp-title').value.trim()   || 'Job Title';
+
+  const canvas = document.getElementById('frame-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1080, H = 1080;
+  canvas.width = W; canvas.height = H;
+
+  /* ── BACKGROUND ── */
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0,    C.darkest);
+  bg.addColorStop(.3,   C.dark3);
+  bg.addColorStop(.7,   C.mid1);
+  bg.addColorStop(1,    C.tealBg);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const bloom = ctx.createRadialGradient(W * .95, H * .95, 0, W * .95, H * .95, W * .7);
+  bloom.addColorStop(0,   'rgba(0, 201, 177, .25)');
+  bloom.addColorStop(.4, 'rgba(65, 117, 131, .15)');
+  bloom.addColorStop(1,   'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = bloom;
+  ctx.fillRect(0, 0, W, H);
+
+  /* ── LEFT SIDE: BRAND ── */
+  ctx.fillStyle = C.white;
+  ctx.font = 'bold 42px Barlow Condensed, sans-serif';
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillText('SKILLS BANK', 56, 52);
+
+  ctx.strokeStyle = C.teal;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(56, 102);
+  ctx.lineTo(280, 102);
+  ctx.stroke();
+
+  /* Event title */
+  ctx.fillStyle = C.teal;
+  ctx.font = 'bold 88px Barlow Condensed, sans-serif';
+  ctx.textBaseline = 'top';
+  const futureLines = wrapTextLines(ctx, 'Future of Learning Summit 2026', 500, 88);
+  futureLines.forEach((l, i) => {
+    ctx.fillText(l, 56, 140 + i * 100);
+  });
+
+  ctx.fillStyle = 'rgba(255,255,255,.6)';
+  ctx.font = '500 24px Barlow, sans-serif';
+  ctx.fillText('by Skills Bank', 56, 140 + futureLines.length * 100 + 20);
+
+  /* ── "I AM ATTENDING" TAG — bigger ── */
+  const tagX = 56;
+  const tagY = 140 + futureLines.length * 100 + 80;
+  const tagW = 380;
+  const tagH = 68;
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(0, 201, 177, .2)';
+  roundRect(ctx, tagX, tagY, tagW, tagH, 6);
+  ctx.fill();
+  ctx.strokeStyle = C.teal;
+  ctx.lineWidth = 2;
+  roundRect(ctx, tagX, tagY, tagW, tagH, 6);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = C.teal;
+  ctx.font = 'bold 30px Barlow Condensed, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillText('✦  I am attending', tagX + 20, tagY + tagH / 2);
+
+  /* ── NAME — bigger ── */
+  const nameStartY = tagY + tagH + 60;
+
+  let fz = 80;
+  ctx.font = `bold ${fz}px Barlow Condensed, sans-serif`;
+  while (ctx.measureText(name).width > 480 && fz > 48) {
+    fz -= 2;
+    ctx.font = `bold ${fz}px Barlow Condensed, sans-serif`;
+  }
+  ctx.fillStyle = C.white;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillText(name, 56, nameStartY);
+
+  /* Company */
+  ctx.fillStyle = C.teal;
+  ctx.font = '600 30px Barlow, sans-serif';
+  ctx.fillText(company, 56, nameStartY + fz + 14);
+
+  /* Job title */
+  ctx.fillStyle = 'rgba(255,255,255,.7)';
+  ctx.font = '400 26px Barlow, sans-serif';
+  const titleLines = wrapTextLines(ctx, title, 480, 26);
+  titleLines.forEach((l, i) => ctx.fillText(l, 56, nameStartY + fz + 60 + i * 34));
+
+  /* ── EVENT DETAILS ── */
+  const bottomY = H - 200;
+
+  ctx.fillStyle = 'rgba(255,255,255,.7)';
+  ctx.font = '500 24px Barlow, sans-serif';
+  ctx.textBaseline = 'top';
+  ctx.fillText('📍 Triumph Hotel, New Cairo', 56, bottomY);
+  ctx.fillText('📅 9th May 2026',            56, bottomY + 48);
+  ctx.fillText('🕙 10am – 6pm',              56, bottomY + 96);
+
+  /* ── BOTTOM RULE + FOOTER ── */
+  ctx.strokeStyle = 'rgba(65, 117, 131, .3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(56, H - 54);
+  ctx.lineTo(W - 56, H - 54);
+  ctx.stroke();
+
+  ctx.fillStyle = 'rgba(255,255,255,.3)';
+  ctx.font = '400 18px Barlow, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('skillsbank.me  ·  #FutureOfLearningSummit2026', 56, H - 36);
+
+  /* ── RIGHT SIDE: PHOTO — rounded square, bigger, lower ── */
+  const pSize = 370;          // square side
+  const pX    = W - 56 - pSize; // right-aligned with 56px padding
+  const pY    = 100;           // vertical start
+  const pR    = 20;            // corner radius
+
+  /* teal border (drawn outside clip so it shows) */
+  ctx.save();
+  ctx.strokeStyle = C.teal;
+  ctx.lineWidth = 4;
+  roundRect(ctx, pX - 2, pY - 2, pSize + 4, pSize + 4, pR + 2);
+  ctx.stroke();
+  ctx.restore();
+
+  /* clip to rounded square then draw photo */
+  ctx.save();
+  roundRect(ctx, pX, pY, pSize, pSize, pR);
+  ctx.clip();
+
+  if (userPhoto) {
+    const srcAR = userPhoto.width / userPhoto.height;
+    let sw, sh, sx, sy;
+    if (srcAR > 1) {
+      sh = userPhoto.height;
+      sw = sh;
+      sx = (userPhoto.width - sw) / 2;
+      sy = 0;
+    } else {
+      sw = userPhoto.width;
+      sh = sw;
+      sx = 0;
+      sy = (userPhoto.height - sh) / 2;
+    }
+    ctx.drawImage(userPhoto, sx, sy, sw, sh, pX, pY, pSize, pSize);
+  } else {
+    const grad = ctx.createLinearGradient(pX, pY, pX + pSize, pY + pSize);
+    grad.addColorStop(0, 'rgba(65, 117, 131, .4)');
+    grad.addColorStop(1, 'rgba(30, 52, 75, .6)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(pX, pY, pSize, pSize);
+
+    /* placeholder person icon */
+    ctx.fillStyle = 'rgba(0,201,177,.35)';
+    ctx.font = '100px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('👤', pX + pSize / 2, pY + pSize / 2);
+  }
+  ctx.restore();
+
+  /* subtle dark gradient overlay at bottom of photo for polish */
+  ctx.save();
+  roundRect(ctx, pX, pY, pSize, pSize, pR);
+  ctx.clip();
+  const photoFade = ctx.createLinearGradient(pX, pY + pSize * .6, pX, pY + pSize);
+  photoFade.addColorStop(0, 'rgba(1,0,16,0)');
+  photoFade.addColorStop(1, 'rgba(1,0,16,.45)');
+  ctx.fillStyle = photoFade;
+  ctx.fillRect(pX, pY, pSize, pSize);
+  ctx.restore();
+
+  frameReady = true;
+  document.getElementById('btn-dl').disabled = false;
+}
+
+/* ── HELPERS ── */
+function wrapTextLines(ctx, text, maxW, fontSize) {
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (let w of words) {
+    const test = line + (line ? ' ' : '') + w;
+    if (ctx.measureText(test).width > maxW && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function downloadFrame() {
+  const canvas = document.getElementById('frame-canvas');
+  const name = document.getElementById('inp-name').value.trim().replace(/\s+/g, '-') || 'fols-frame';
+  const a = document.createElement('a');
+  a.download = `FoLS-2026-${name}.png`;
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+function drawPlaceholder() {
+  const canvas = document.getElementById('frame-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1080, H = 1080;
+  canvas.width = W; canvas.height = H;
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0,   C.darkest);
+  bg.addColorStop(.3,  C.dark3);
+  bg.addColorStop(.7,  C.mid1);
+  bg.addColorStop(1,   C.tealBg);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const bloom = ctx.createRadialGradient(W * .95, H * .95, 0, W * .95, H * .95, W * .65);
+  bloom.addColorStop(0,  'rgba(0, 201, 177, .2)');
+  bloom.addColorStop(.5, 'rgba(65, 117, 131, .1)');
+  bloom.addColorStop(1,  'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = bloom;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(65, 117, 131, .6)';
+  ctx.font = 'bold 48px Barlow Condensed, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  ctx.fillText('FILL IN YOUR DETAILS →', W / 2, H / 2 - 40);
+  ctx.fillStyle = 'rgba(255,255,255,.25)';
+  ctx.font = '400 26px Barlow, sans-serif';
+  ctx.fillText('Your personalised card will appear here', W / 2, H / 2 + 40);
+}
+
+drawPlaceholder();
+</script>
+</body>
+</html>
